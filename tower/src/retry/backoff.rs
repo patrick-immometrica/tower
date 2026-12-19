@@ -165,7 +165,7 @@ impl<R: Rng> ExponentialBackoff<R> {
             if jitter >= remaining.as_secs_f64() {
                 remaining
             } else {
-                time::Duration::from_secs_f64(jitter)
+                time::Duration::from_secs_f64(jitter).min(remaining)
             }
         }
     }
